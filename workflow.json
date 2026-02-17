@@ -1,0 +1,15 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "agent_intent_analyzer", "type": "Agent", "label": "Agent Intent Analyzer", "nodeCategory": "agent", "agent_id": "699429264e6c21d0e32c2f48"},
+      {"id": "session_analytics_agent", "type": "Agent", "label": "Session Analytics Agent", "nodeCategory": "agent", "agent_id": "69942926e42942da64fac540"},
+      {"id": "governance_policy_agent", "type": "Agent", "label": "Governance Policy Agent", "nodeCategory": "agent", "agent_id": "69942927fc14deaa85d45dc8"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "agent_intent_analyzer"},
+      {"source": "input_node", "target": "session_analytics_agent"},
+      {"source": "input_node", "target": "governance_policy_agent"}
+    ]
+  }
+}

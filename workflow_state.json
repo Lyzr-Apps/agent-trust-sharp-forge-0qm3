@@ -1,0 +1,22 @@
+{
+  "agents": {
+    "agent_intent_analyzer": {
+      "agent_id": "699429264e6c21d0e32c2f48",
+      "name": "Agent Intent Analyzer",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "session_analytics_agent": {
+      "agent_id": "69942926e42942da64fac540",
+      "name": "Session Analytics Agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "governance_policy_agent": {
+      "agent_id": "69942927fc14deaa85d45dc8",
+      "name": "Governance Policy Agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    }
+  }
+}

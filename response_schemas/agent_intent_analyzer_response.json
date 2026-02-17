@@ -1,0 +1,92 @@
+{
+  "agent_name": "Agent Intent Analyzer",
+  "agent_id": "699429264e6c21d0e32c2f48",
+  "description": "Analyzes behavioral signals of a detected AI agent (API calls, data extraction patterns, interaction velocity, auth attempts, query types) and classifies intent as benign, suspicious, or malicious with a confidence score and reasoning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "agent_id": "string",
+    "agent_source": "string",
+    "intent_classification": "string",
+    "confidence_score": "number",
+    "behavioral_signals": {
+      "api_calls": {
+        "risk_score": "number",
+        "observations": "string",
+        "volume": "string",
+        "pattern": "string"
+      },
+      "data_extraction": {
+        "risk_score": "number",
+        "observations": "string",
+        "data_types": "string",
+        "sensitivity": "string"
+      },
+      "interaction_velocity": {
+        "risk_score": "number",
+        "observations": "string",
+        "requests_per_minute": "string",
+        "burst_detected": "string"
+      },
+      "auth_attempts": {
+        "risk_score": "number",
+        "observations": "string",
+        "attempt_count": "string",
+        "pattern": "string"
+      },
+      "query_types": {
+        "risk_score": "number",
+        "observations": "string",
+        "search_patterns": "string",
+        "enumeration_detected": "string"
+      }
+    },
+    "recommended_actions": [
+      "string"
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "agent_id": "The identifier of the analyzed agent",
+    "agent_source": "Source domain or origin of the agent",
+    "intent_classification": "Overall intent classification",
+    "confidence_score": 0,
+    "behavioral_signals": {
+      "api_calls": {
+        "risk_score": 0,
+        "observations": "sample string",
+        "volume": "sample string",
+        "pattern": "sample string"
+      },
+      "data_extraction": {
+        "risk_score": 0,
+        "observations": "sample string",
+        "data_types": "sample string",
+        "sensitivity": "sample string"
+      },
+      "interaction_velocity": {
+        "risk_score": 0,
+        "observations": "sample string",
+        "requests_per_minute": "sample string",
+        "burst_detected": "sample string"
+      },
+      "auth_attempts": {
+        "risk_score": 0,
+        "observations": "sample string",
+        "attempt_count": "sample string",
+        "pattern": "sample string"
+      },
+      "query_types": {
+        "risk_score": 0,
+        "observations": "sample string",
+        "search_patterns": "sample string",
+        "enumeration_detected": "sample string"
+      }
+    },
+    "recommended_actions": [
+      "sample string"
+    ],
+    "summary": "Brief summary of the analysis"
+  }
+}

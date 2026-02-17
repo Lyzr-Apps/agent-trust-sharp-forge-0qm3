@@ -1,0 +1,86 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "SessionAnalytics",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "analysis_period": {"type": "string", "description": "The time period analyzed"},
+          "kpi_summary": {
+            "type": "object",
+            "properties": {
+              "total_sessions": {"type": "number"},
+              "unique_agents": {"type": "number"},
+              "threat_rate_percent": {"type": "number"},
+              "policy_triggers": {"type": "number"}
+            },
+            "required": ["total_sessions", "unique_agents", "threat_rate_percent", "policy_triggers"],
+            "additionalProperties": false
+          },
+          "risk_distribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "level": {"type": "string"},
+                "count": {"type": "number"},
+                "percentage": {"type": "number"}
+              },
+              "required": ["level", "count", "percentage"],
+              "additionalProperties": false
+            }
+          },
+          "top_threat_vectors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vector_name": {"type": "string"},
+                "frequency": {"type": "number"},
+                "severity": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["vector_name", "frequency", "severity", "description"],
+              "additionalProperties": false
+            }
+          },
+          "behavioral_trends": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trend_name": {"type": "string"},
+                "direction": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["trend_name", "direction", "description"],
+              "additionalProperties": false
+            }
+          },
+          "anomalies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anomaly_name": {"type": "string"},
+                "severity": {"type": "string"},
+                "description": {"type": "string"},
+                "recommended_action": {"type": "string"}
+              },
+              "required": ["anomaly_name", "severity", "description", "recommended_action"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {"type": "string", "description": "Overall analytics summary"}
+        },
+        "required": ["analysis_period", "kpi_summary", "risk_distribution", "top_threat_vectors", "behavioral_trends", "anomalies", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "agent_name": "Session Analytics Agent",
+  "agent_id": "69942926e42942da64fac540",
+  "description": "Aggregates agent activity data across multiple user sessions, identifies trends in agent behavior, surfaces anomalies, and generates a structured analytics summary with risk distribution and top threat vectors",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "analysis_period": "string",
+    "kpi_summary": {
+      "total_sessions": "number",
+      "unique_agents": "number",
+      "threat_rate_percent": "number",
+      "policy_triggers": "number"
+    },
+    "risk_distribution": [
+      {
+        "level": "string",
+        "count": "number",
+        "percentage": "number"
+      }
+    ],
+    "top_threat_vectors": [
+      {
+        "vector_name": "string",
+        "frequency": "number",
+        "severity": "string",
+        "description": "string"
+      }
+    ],
+    "behavioral_trends": [
+      {
+        "trend_name": "string",
+        "direction": "string",
+        "description": "string"
+      }
+    ],
+    "anomalies": [
+      {
+        "anomaly_name": "string",
+        "severity": "string",
+        "description": "string",
+        "recommended_action": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "analysis_period": "The time period analyzed",
+    "kpi_summary": {
+      "total_sessions": 0,
+      "unique_agents": 0,
+      "threat_rate_percent": 0,
+      "policy_triggers": 0
+    },
+    "risk_distribution": [
+      {
+        "level": "sample string",
+        "count": 0,
+        "percentage": 0
+      }
+    ],
+    "top_threat_vectors": [
+      {
+        "vector_name": "sample string",
+        "frequency": 0,
+        "severity": "sample string",
+        "description": "sample string"
+      }
+    ],
+    "behavioral_trends": [
+      {
+        "trend_name": "sample string",
+        "direction": "sample string",
+        "description": "sample string"
+      }
+    ],
+    "anomalies": [
+      {
+        "anomaly_name": "sample string",
+        "severity": "sample string",
+        "description": "sample string",
+        "recommended_action": "sample string"
+      }
+    ],
+    "summary": "Overall analytics summary"
+  }
+}

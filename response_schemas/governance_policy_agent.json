@@ -1,0 +1,69 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "GovernancePolicy",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "policy_name": {"type": "string", "description": "Concise policy name"},
+          "policy_description": {"type": "string", "description": "Clear explanation of the policy"},
+          "trigger_condition": {
+            "type": "object",
+            "properties": {
+              "signal_type": {"type": "string"},
+              "metric": {"type": "string"},
+              "threshold": {"type": "string"},
+              "time_window": {"type": "string"},
+              "condition_description": {"type": "string"}
+            },
+            "required": ["signal_type", "metric", "threshold", "time_window", "condition_description"],
+            "additionalProperties": false
+          },
+          "response_actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action_type": {"type": "string"},
+                "priority": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["action_type", "priority", "description"],
+              "additionalProperties": false
+            }
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "applies_to": {"type": "string"},
+              "domains": {"type": "string"},
+              "agent_types": {"type": "string"}
+            },
+            "required": ["applies_to", "domains", "agent_types"],
+            "additionalProperties": false
+          },
+          "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"], "description": "Severity level of violations"},
+          "conflict_check": {
+            "type": "object",
+            "properties": {
+              "conflicts_detected": {"type": "boolean"},
+              "conflicting_policies": {"type": "string"},
+              "resolution_suggestion": {"type": "string"}
+            },
+            "required": ["conflicts_detected", "conflicting_policies", "resolution_suggestion"],
+            "additionalProperties": false
+          },
+          "status": {"type": "string", "description": "Policy status - draft until confirmed"},
+          "summary": {"type": "string", "description": "Brief summary of the policy"}
+        },
+        "required": ["policy_name", "policy_description", "trigger_condition", "response_actions", "scope", "severity", "conflict_check", "status", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

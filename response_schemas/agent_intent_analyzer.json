@@ -1,0 +1,87 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentIntentAnalysis",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {"type": "string", "description": "The identifier of the analyzed agent"},
+          "agent_source": {"type": "string", "description": "Source domain or origin of the agent"},
+          "intent_classification": {"type": "string", "enum": ["BENIGN", "SUSPICIOUS", "MALICIOUS"], "description": "Overall intent classification"},
+          "confidence_score": {"type": "number", "description": "Confidence score 0-100"},
+          "behavioral_signals": {
+            "type": "object",
+            "properties": {
+              "api_calls": {
+                "type": "object",
+                "properties": {
+                  "risk_score": {"type": "number"},
+                  "observations": {"type": "string"},
+                  "volume": {"type": "string"},
+                  "pattern": {"type": "string"}
+                },
+                "required": ["risk_score", "observations", "volume", "pattern"],
+                "additionalProperties": false
+              },
+              "data_extraction": {
+                "type": "object",
+                "properties": {
+                  "risk_score": {"type": "number"},
+                  "observations": {"type": "string"},
+                  "data_types": {"type": "string"},
+                  "sensitivity": {"type": "string"}
+                },
+                "required": ["risk_score", "observations", "data_types", "sensitivity"],
+                "additionalProperties": false
+              },
+              "interaction_velocity": {
+                "type": "object",
+                "properties": {
+                  "risk_score": {"type": "number"},
+                  "observations": {"type": "string"},
+                  "requests_per_minute": {"type": "string"},
+                  "burst_detected": {"type": "string"}
+                },
+                "required": ["risk_score", "observations", "requests_per_minute", "burst_detected"],
+                "additionalProperties": false
+              },
+              "auth_attempts": {
+                "type": "object",
+                "properties": {
+                  "risk_score": {"type": "number"},
+                  "observations": {"type": "string"},
+                  "attempt_count": {"type": "string"},
+                  "pattern": {"type": "string"}
+                },
+                "required": ["risk_score", "observations", "attempt_count", "pattern"],
+                "additionalProperties": false
+              },
+              "query_types": {
+                "type": "object",
+                "properties": {
+                  "risk_score": {"type": "number"},
+                  "observations": {"type": "string"},
+                  "search_patterns": {"type": "string"},
+                  "enumeration_detected": {"type": "string"}
+                },
+                "required": ["risk_score", "observations", "search_patterns", "enumeration_detected"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["api_calls", "data_extraction", "interaction_velocity", "auth_attempts", "query_types"],
+            "additionalProperties": false
+          },
+          "recommended_actions": {"type": "array", "items": {"type": "string"}, "description": "List of recommended actions"},
+          "summary": {"type": "string", "description": "Brief summary of the analysis"}
+        },
+        "required": ["agent_id", "agent_source", "intent_classification", "confidence_score", "behavioral_signals", "recommended_actions", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

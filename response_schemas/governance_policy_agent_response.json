@@ -1,0 +1,70 @@
+{
+  "agent_name": "Governance Policy Agent",
+  "agent_id": "69942927fc14deaa85d45dc8",
+  "description": "Translates natural language policy descriptions into structured governance rules with trigger conditions, thresholds, and automated response actions (block, alert, rate-limit, challenge). Validates policy logic for conflicts with existing rules",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "policy_name": "string",
+    "policy_description": "string",
+    "trigger_condition": {
+      "signal_type": "string",
+      "metric": "string",
+      "threshold": "string",
+      "time_window": "string",
+      "condition_description": "string"
+    },
+    "response_actions": [
+      {
+        "action_type": "string",
+        "priority": "string",
+        "description": "string"
+      }
+    ],
+    "scope": {
+      "applies_to": "string",
+      "domains": "string",
+      "agent_types": "string"
+    },
+    "severity": "string",
+    "conflict_check": {
+      "conflicts_detected": "boolean",
+      "conflicting_policies": "string",
+      "resolution_suggestion": "string"
+    },
+    "status": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "policy_name": "Concise policy name",
+    "policy_description": "Clear explanation of the policy",
+    "trigger_condition": {
+      "signal_type": "sample string",
+      "metric": "sample string",
+      "threshold": "sample string",
+      "time_window": "sample string",
+      "condition_description": "sample string"
+    },
+    "response_actions": [
+      {
+        "action_type": "sample string",
+        "priority": "sample string",
+        "description": "sample string"
+      }
+    ],
+    "scope": {
+      "applies_to": "sample string",
+      "domains": "sample string",
+      "agent_types": "sample string"
+    },
+    "severity": "Severity level of violations",
+    "conflict_check": {
+      "conflicts_detected": false,
+      "conflicting_policies": "sample string",
+      "resolution_suggestion": "sample string"
+    },
+    "status": "Policy status - draft until confirmed",
+    "summary": "Brief summary of the policy"
+  }
+}
